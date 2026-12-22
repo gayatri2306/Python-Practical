@@ -1,0 +1,46 @@
+
+def calculate_bill(cart, inventory):
+
+    subtotal = 0
+    categories = set()
+
+    for code, quantity in cart:
+        item = inventory[code]
+
+        subtotal += item["price"] * quantity
+        categories.add(item["category"])
+
+    return subtotal, categories
+
+
+def apply_discount(subtotal):
+
+    if subtotal >= 5000:
+        discount = subtotal * 0.20
+
+    elif subtotal >= 2000:
+        discount = subtotal * 0.10
+
+    else:
+        discount = 0
+
+    return discount
+
+
+def calculate_gst(amount):
+    return amount * 0.18
+
+
+def generate_invoice(cart, inventory):
+
+    subtotal, categories = calculate_bill(cart, inventory)
+
+    discount = apply_discount(subtotal)
+
+    taxable_amount = subtotal - discount
+
+    gst = calculate_gst(taxable_amount)
+
+    total = taxable_amount + gst
+
+    return subtotal, discount, gst, total, categories
